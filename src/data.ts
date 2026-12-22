@@ -8,7 +8,10 @@ export const categories = [
   { id: 5, name: 'Apparel', slug: 'apparel' },
 ]
 
-const img = (name: string) => `https://placehold.co/600x600/png?text=${encodeURIComponent(name)}`
+// Render sets RENDER_EXTERNAL_URL; absolute URLs so a frontend on another origin can load the images.
+const base = process.env.RENDER_EXTERNAL_URL ?? `http://localhost:${process.env.PORT || 3000}`
+// Files in public/images are named `<id>-<slugified name>.jpg`.
+const img = (id: number, name: string) => `${base}/images/${id}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}.jpg`
 
 const raw = [
   { name: 'Air Max 90', price: 130, quantity: 42, category: 'lifestyle', description: 'Iconic Waffle sole, stitched overlays and visible Max Air cushioning.' },
@@ -31,4 +34,4 @@ const raw = [
   { name: 'Windrunner Jacket', price: 110, quantity: 26, category: 'apparel', description: 'Classic chevron design in a water-repellent shell.' },
 ]
 
-export const products = raw.map((p, i) => ({ id: i + 1, ...p, image: img(p.name) }))
+export const products = raw.map((p, i) => ({ id: i + 1, ...p, image: img(i + 1, p.name) }))
