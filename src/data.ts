@@ -30,7 +30,6 @@ const raw = [
   { name: 'Tech Fleece Hoodie', price: 125, quantity: 80, category: 'apparel', description: 'Lightweight warmth with a modern tailored fit.' },
   { name: 'Dri-FIT Running Tee', price: 35, quantity: 150, category: 'apparel', description: 'Sweat-wicking fabric to keep you dry on the run.' },
   { name: 'Club Fleece Joggers', price: 60, quantity: 0, category: 'apparel', description: 'Soft brushed-back fleece for everyday comfort.' },
-  { name: 'Pro Dri-FIT Shorts', price: 30, quantity: 95, category: 'apparel', description: 'Stretchy, breathable shorts for training sessions.' },
   { name: 'Windrunner Jacket', price: 110, quantity: 26, category: 'apparel', description: 'Classic chevron design in a water-repellent shell.' },
 ]
 

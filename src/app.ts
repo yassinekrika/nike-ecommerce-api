@@ -34,7 +34,7 @@ const Delay = z.object({
 const ProductPage = z
   .object({
     data: z.array(Product),
-    total: z.number().openapi({ example: 18, description: 'Products matching the filters, across all pages' }),
+    total: z.number().openapi({ example: 17, description: 'Products matching the filters, across all pages' }),
     page: z.number().openapi({ example: 1 }),
     limit: z.number().openapi({ example: 10 }),
     totalPages: z.number().openapi({ example: 2 }),

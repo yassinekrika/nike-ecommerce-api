@@ -15,7 +15,7 @@ test('filters combine', async () => {
 
 test('pagination', async () => {
   const { body } = await get('/api/v1/products?limit=5&page=4')
-  assert.deepEqual({ ...body, data: body.data.map((p: { id: number }) => p.id) }, { data: [16, 17, 18], total: 18, page: 4, limit: 5, totalPages: 4 })
+  assert.deepEqual({ ...body, data: body.data.map((p: { id: number }) => p.id) }, { data: [16, 17], total: 17, page: 4, limit: 5, totalPages: 4 })
   assert.equal((await get('/api/v1/products?page=99')).body.data.length, 0)
   assert.equal((await get('/api/v1/products?limit=51')).status, 400)
 })
